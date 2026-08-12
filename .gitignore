@@ -1,0 +1,17 @@
+# Rider / JetBrains
+.idea/
+
+# Build results
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+
+# Visual Studio files
+.vs/
+
+# OS files
+.DS_Store
+Thumbs.db
