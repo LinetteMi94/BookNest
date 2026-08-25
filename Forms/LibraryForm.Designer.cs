@@ -56,6 +56,8 @@ partial class LibraryForm
         dataGridViewBooks.RowHeadersWidth = 51;
         dataGridViewBooks.Size = new System.Drawing.Size(990, 376);
         dataGridViewBooks.TabIndex = 1;
+        dataGridViewBooks.CellDoubleClick += dataGridViewBooks_CellDoubleClick;
+        dataGridViewBooks.ColumnHeaderMouseClick += dataGridViewBooks_ColumnHeaderMouseClick;
         // 
         // buttonBookDetails
         // 
@@ -63,7 +65,7 @@ partial class LibraryForm
         buttonBookDetails.Name = "buttonBookDetails";
         buttonBookDetails.Size = new System.Drawing.Size(200, 60);
         buttonBookDetails.TabIndex = 2;
-        buttonBookDetails.Text = "Подробнее о книге";
+        buttonBookDetails.Text = "Карточка книги";
         buttonBookDetails.UseVisualStyleBackColor = true;
         buttonBookDetails.Click += buttonBookDetails_Click;
         // 
