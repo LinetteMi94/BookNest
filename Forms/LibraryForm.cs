@@ -31,7 +31,7 @@ public partial class LibraryForm : Form
         BackColor = Color.PeachPuff;
         buttonAddNewBook.ForeColor = Color.DarkSeaGreen;
         buttonBookDetails.ForeColor =  Color.DarkSeaGreen;
-        dataGridViewBooks.Columns["CoverPath"].Visible = false;
+        dataGridViewBooks.Columns["CoverPath"]!.Visible = false;
         _bindingSource.DataSource = BookRepository.Books;
         dataGridViewBooks.DataSource  = _bindingSource;
     }
@@ -99,5 +99,36 @@ public partial class LibraryForm : Form
                 break;
         }
         _bindingSource.DataSource = books;
+    }
+
+    // Выполняет поиск книг по названию или автору
+    private void testBoxFinder_TextChanged(object sender, EventArgs e)
+    {
+        var libraryText = "🔍 Введите название или автора...";
+        var findText = textBoxFinder.Text;
+        if (textBoxFinder.Text == libraryText || string.IsNullOrWhiteSpace(findText))
+        {
+            _bindingSource.DataSource = BookRepository.Books;
+            return;
+        }
+        _bindingSource.DataSource = BookRepository.Books
+            .Where(book => book.Title.Contains(findText, StringComparison.OrdinalIgnoreCase) || book.Author.Contains(findText, StringComparison.OrdinalIgnoreCase));
+    }
+    
+    // Возвращает текст-подсказку, если поле поиска осталось пустым
+    private void textBoxSearch_Leave(object sender, EventArgs e)
+    {
+        if (string.IsNullOrWhiteSpace(textBoxFinder.Text))
+        {
+            textBoxFinder.Text = "🔍 Введите название или автора...";
+            _bindingSource.DataSource = BookRepository.Books;
+        }
+    }
+
+    // Очищает поле поиска от текста-подсказки при входе в него
+    private void textBoxFinder_Enter(object sender, EventArgs e)
+    {
+        if (textBoxFinder.Text == "🔍 Введите название или автора...")
+            textBoxFinder.Clear();
     }
 }

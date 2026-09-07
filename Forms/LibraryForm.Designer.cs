@@ -34,12 +34,13 @@ partial class LibraryForm
         buttonAddNewBook = new System.Windows.Forms.Button();
         dataGridViewBooks = new System.Windows.Forms.DataGridView();
         buttonBookDetails = new System.Windows.Forms.Button();
+        textBoxFinder = new System.Windows.Forms.TextBox();
         ((System.ComponentModel.ISupportInitialize)dataGridViewBooks).BeginInit();
         SuspendLayout();
         // 
         // buttonAddNewBook
         // 
-        buttonAddNewBook.Location = new System.Drawing.Point(12, 12);
+        buttonAddNewBook.Location = new System.Drawing.Point(587, 12);
         buttonAddNewBook.Name = "buttonAddNewBook";
         buttonAddNewBook.Size = new System.Drawing.Size(200, 60);
         buttonAddNewBook.TabIndex = 0;
@@ -69,11 +70,23 @@ partial class LibraryForm
         buttonBookDetails.UseVisualStyleBackColor = true;
         buttonBookDetails.Click += buttonBookDetails_Click;
         // 
+        // textBoxFinder
+        // 
+        textBoxFinder.Location = new System.Drawing.Point(18, 26);
+        textBoxFinder.Name = "textBoxFinder";
+        textBoxFinder.Size = new System.Drawing.Size(377, 27);
+        textBoxFinder.TabIndex = 3;
+        textBoxFinder.Text = "🔍 Введите название или автора...";
+        textBoxFinder.TextChanged += testBoxFinder_TextChanged;
+        textBoxFinder.Enter += textBoxFinder_Enter;
+        textBoxFinder.Leave += textBoxSearch_Leave;
+        // 
         // LibraryForm
         // 
         AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
         AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
         ClientSize = new System.Drawing.Size(1028, 553);
+        Controls.Add(textBoxFinder);
         Controls.Add(buttonBookDetails);
         Controls.Add(dataGridViewBooks);
         Controls.Add(buttonAddNewBook);
@@ -81,7 +94,10 @@ partial class LibraryForm
         Load += LibraryForm_Load;
         ((System.ComponentModel.ISupportInitialize)dataGridViewBooks).EndInit();
         ResumeLayout(false);
+        PerformLayout();
     }
+
+    private System.Windows.Forms.TextBox textBoxFinder;
 
     private System.Windows.Forms.Button buttonBookDetails;
 
