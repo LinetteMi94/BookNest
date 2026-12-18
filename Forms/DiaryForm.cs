@@ -6,5 +6,6 @@ public partial class DiaryForm : Form
     public DiaryForm()
     {
         InitializeComponent();
+        StartPosition = FormStartPosition.CenterScreen;
     }
 }

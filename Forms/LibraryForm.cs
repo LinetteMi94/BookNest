@@ -15,6 +15,7 @@ public partial class LibraryForm : Form
     public LibraryForm()
     {
         InitializeComponent();
+        StartPosition = FormStartPosition.CenterScreen;
         dataGridViewBooks.DataSource = BookRepository.Books;
         dataGridViewBooks.ReadOnly = true;
         dataGridViewBooks.AllowUserToDeleteRows = false;

@@ -51,7 +51,7 @@ partial class DiaryForm
         AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
         ClientSize = new System.Drawing.Size(800, 450);
         Controls.Add(button1);
-        Text = "DiaryForm";
+        Text = "BookNest";
         ResumeLayout(false);
     }
 

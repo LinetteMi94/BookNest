@@ -6,6 +6,7 @@ public partial class AboutForm : Form
     public AboutForm()
     {
         InitializeComponent();
+        StartPosition = FormStartPosition.CenterScreen;
     }
     
     //Настройки формы при загрузке

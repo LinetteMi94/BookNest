@@ -108,7 +108,7 @@ partial class AboutForm
         Controls.Add(label2);
         Controls.Add(label1);
         Controls.Add(pictureBoxLogo);
-        Text = "About";
+        Text = "О приложении";
         Load += AboutForm_Load;
         ((System.ComponentModel.ISupportInitialize)pictureBoxLogo).EndInit();
         ResumeLayout(false);

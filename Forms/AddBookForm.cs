@@ -10,6 +10,7 @@ public partial class AddBookForm : Form
     public AddBookForm()
     {
         InitializeComponent();
+        StartPosition = FormStartPosition.CenterScreen;
         comboBoxGenre.DataSource = Enum.GetValues(typeof(Genre));
     }
     

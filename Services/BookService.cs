@@ -21,11 +21,8 @@ public static class BookService
     //Загружает список книг из JSON-файла
     public static BindingList<Book> LoadBooks()
     {
-        if (File.Exists(FileName))
-        {
-            var json = File.ReadAllText(FileName);
-            return JsonSerializer.Deserialize<BindingList<Book>>(json) ?? [];
-        }
-        return [];
+        if (!File.Exists(FileName)) return [];
+        var json = File.ReadAllText(FileName);
+        return JsonSerializer.Deserialize<BindingList<Book>>(json) ?? [];
     }
 }

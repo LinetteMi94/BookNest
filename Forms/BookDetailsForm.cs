@@ -10,6 +10,7 @@ public partial class BookDetailsForm : Form
     public BookDetailsForm(Book book)
     {
         InitializeComponent();
+        StartPosition = FormStartPosition.CenterScreen;
         BackColor = Color.PeachPuff;
         _book = book;
         labelTitle.Text = _book.Title;
